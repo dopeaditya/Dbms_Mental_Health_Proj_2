@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        button {
+            background-color: crimson;
+            height: 80px;
+            width: 100px;
+            color: white;
+            font-weight: bolder;
+        }
+    </style>
+</head>
+<body>
+    <h2>Appointment List</h2>
+    <table id="appointmentsTable">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Client Name</th>
+                <th>Client Email</th>
+                <th>Therapist Name</th>
+                <th>Therapist Email</th>
+                <th>Appointment Date</th>
+                <th>Appointment Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Appointment data will be populated here -->
+        </tbody>
+    </table>
+    <button onclick="window.location.href='admin_page.html'">Back</button>
+
+    <script>
+        // Fetch the appointments when the page loads
+        // Frontend JS
+// Fetch the appointments for the therapist when the page loads
+fetch('/appointments')
+    .then(response => response.json())
+    .then(data => {
+        const tableBody = document.querySelector('#appointmentsTable tbody');
+        
+        data.forEach(appointment => {
+            // Convert the date string to a Date object and format it for display
+           
+
+            const row = `<tr>
+                <td>${appointment.id}</td>
+                <td>${appointment.client_name}</td>
+                <td>${appointment.client_email}</td>
+                <td>${appointment.therapist_name}</td>
+                <td>${appointment.therapist_email}</td>
+                <td>${appointment.appointment_date}</td>  
+                <td>${appointment.status}</td>
+            </tr>`;
+
+            tableBody.innerHTML += row;
+        });
+    })
+    .catch(error => console.error('Error fetching appointments data:', error));
+
+
+    </script>
+</body>
+</html>

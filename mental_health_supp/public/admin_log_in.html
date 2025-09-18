@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: limegreen;
+            flex-direction: column;
+        }
+
+        .center{
+            width:600px;
+            height:400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-color: aqua;
+            border-radius: 30px;
+        }
+
+        input{
+            margin:10px 0;
+        }
+
+        label{
+            font-size: 40px;
+        }
+
+        button{
+            width:200px;
+            height:50px;
+            background-color: blueviolet;
+            color:antiquewhite;
+            border-radius: 20px;
+            font-size:30px;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin Login</h1>
+    <div class="center">
+        <form action="http://localhost:3000/admin_login" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" value="">
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" value="">
+        <button type="submit">Login</button>
+        </form>
+        <button style="background-color: crimson;" onclick="window.location.href='Loginpage.html'">Back</button>
+
+
+    </div>  
+    
+</body>
+</html>  

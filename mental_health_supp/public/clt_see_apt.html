@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Appointments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        button {
+            background-color: crimson;
+            height: 80px;
+            width: 100px;
+            color: white;
+            font-weight: bolder;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: darkred;
+        }
+    </style>
+</head>
+<body>
+    <h2>Your Appointment List</h2>
+    <table id="appointmentsTable">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Therapist Name</th>
+                <th>Therapist Email</th>
+                <th>Appointment Date</th>
+                <th>Appointment Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Appointment data will be populated here -->
+        </tbody>
+    </table>
+    <button onclick="window.location.href='client_page.html'">Back</button>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if the client session exists and set the sessionStorage on the frontend
+            fetch('/check_session')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.clientName) {
+                        // Store the client name in sessionStorage
+                        sessionStorage.setItem('clientName', data.clientName);
+    
+                        // Now, proceed to fetch the appointments
+                        fetch('/client_specific_appointments')
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error(`Failed to fetch appointments: ${response.statusText}`);
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                const tableBody = document.querySelector('#appointmentsTable tbody');
+                                tableBody.innerHTML = ''; // Clear any existing rows
+    
+                                if (data.length === 0) {
+                                    const noDataRow = `<tr><td colspan="5">No appointments found for the client.</td></tr>`;
+                                    tableBody.innerHTML = noDataRow;
+                                    return;
+                                }
+    
+                                // Populate the table with appointment data
+                                data.forEach((appointment, index) => {
+                                    const row = `
+                                        <tr>
+                                            <td>${appointment.id}</td>
+                                            <td>${appointment.therapist_name}</td>
+                                            <td>${appointment.therapist_email}</td>
+                                            <td>${appointment.appointment_date}</td>
+                                            <td>${appointment.status}</td>
+                                        </tr>
+                                    `;
+                                    tableBody.innerHTML += row;
+                                });
+                            })
+                            .catch(error => {
+                                console.error('Error fetching appointments:', error);
+                                const tableBody = document.querySelector('#appointmentsTable tbody');
+                                tableBody.innerHTML = `<tr><td colspan="5">An error occurred while fetching appointments.</td></tr>`;
+                            });
+                    } else {
+                        alert('Client session not found. Please log in again.');
+                        window.location.href = 'client_log_in.html';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking session:', error);
+                    alert('An error occurred while checking your session.');
+                    window.location.href = 'client_log_in.html';
+                });
+        });
+    </script>
+    
+</body>
+</html>

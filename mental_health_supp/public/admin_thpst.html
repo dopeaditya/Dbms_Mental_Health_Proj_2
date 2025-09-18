@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapists Data</title>
+    <style>
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        h1 { text-align: center; }
+
+        button{
+            width:80px;
+            height: 35px;
+            background-color: crimson;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Therapists Data</h1>
+    <table id="therapistsTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>Speciality</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <button onclick="window.location.href='admin_page.html'">Back</button>
+    <script>
+        fetch('/therapists-data')
+            .then(response => response.json())
+            .then(data => {
+                const tableBody = document.querySelector('#therapistsTable tbody');
+                data.forEach(therapist => {
+                    const row = `<tr>
+                        <td>${therapist.id}</td>
+                        <td>${therapist.name}</td>
+                        <td>${therapist.mobile}</td>
+                        <td>${therapist.email}</td>
+                        <td>${therapist.speciality}</td>
+                    </tr>`;
+                    tableBody.innerHTML += row;
+                });
+            })
+            .catch(error => console.error('Error fetching therapists data:', error));
+    </script>
+</body>
+</html>

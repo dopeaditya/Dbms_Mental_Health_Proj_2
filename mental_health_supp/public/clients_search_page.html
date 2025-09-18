@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Therapists</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f3f3;
+            margin: 0;
+            padding: 20px;
+        }
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .back{
+            background-color: crimson;
+            width:80px;
+            height:40px;
+            box-shadow: 10px 5px 5px gray;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">Search Therapists</h1>
+    <div class="search-container">
+        <input type="text" id="problem" placeholder="Enter a problem (e.g., anxiety)" style="padding: 10px; width: 300px;">
+        <button onclick="searchTherapists()" style="padding: 10px;">Search</button>
+    </div>
+    <table id="results-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>Speciality</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Rows will be populated here -->
+        </tbody>
+    </table>
+
+    <button onclick="window.location.href='client_page.html'" class="back">Back</button>
+
+    <script>
+        function searchTherapists() {
+            const problem = document.getElementById("problem").value;
+
+            if (!problem.trim()) {
+                alert("Please enter a problem to search.");
+                return;
+            }
+
+            fetch(`/search-therapists?problem=${encodeURIComponent(problem)}`)
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error("Failed to search therapists.");
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    const tableBody = document.querySelector("#results-table tbody");
+                    tableBody.innerHTML = ""; // Clear previous results
+
+                    if (data.length === 0) {
+                        tableBody.innerHTML = "<tr><td colspan='5'>No therapists found for this problem.</td></tr>";
+                        return;
+                    }
+
+                    data.forEach(therapist => {
+                        const row = `
+                            <tr>
+                                <td>${therapist.id}</td>
+                                <td>${therapist.name}</td>
+                                <td>${therapist.mobile}</td>
+                                <td>${therapist.email}</td>
+                                <td>${therapist.speciality}</td>
+                            </tr>
+                        `;
+                        tableBody.insertAdjacentHTML("beforeend", row);
+                    });
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert("Error searching therapists.");
+                });
+        }
+    </script>
+</body>
+</html>

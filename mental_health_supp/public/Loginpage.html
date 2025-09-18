@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body,html{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center; 
+            justify-content: center;
+            background-image:url('https://img.freepik.com/free-vector/hand-drawn-world-mental-health-day-background_23-2149664801.jpg?semt=ais_hybrid');
+            background-size:auto;
+            flex-direction: column;
+        
+        }
+
+        .center{
+            margin-top: 45px;
+            width:800px;
+            height:500px;
+            background-color: aquamarine;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 30px;
+        }
+
+        button{
+            width:300px;
+            height:80px;
+            background-color: goldenrod;
+            color:black;
+            margin: 10px 0;
+            font-size: larger;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-weight: bold;
+        }
+
+        p{
+            font-size:50px;
+            margin-bottom:20px;
+            font-weight: bolder;
+        }
+
+        button:hover{
+            background-color: green;
+            color:white;
+            cursor:pointer;
+        }
+
+        header{
+            margin:0;
+            font-size:35px;
+            font-family:Sacramento;
+            
+            background-color: darkcyan;
+            
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <header>
+    <h1 style="margin:0;">Mental Health Support And Therapist Matching Platform</h1>
+    </header>
+
+    <div class="center">
+        <p>Welcome to our Login Page!!!</p>
+        <button class="admin" id="admin" onclick="redirectToAdmin()">Admin</button>
+        <button class="client" id="client" onclick="redirectToClient()">Client User</button>
+        <button class="therapist" id="therapist" onclick="redirectToThpt()">Therapist User</button>
+    </div>
+    <script>
+        function redirectToAdmin(){
+            window.location.href="admin_log_in.html";
+        }
+
+        function redirectToClient(){
+            window.location.href="client_log_in.html";
+        }
+
+        function redirectToThpt(){
+            window.location.href="therapist_login_in.html";
+        }
+    </script>
+</body>
+</html>  

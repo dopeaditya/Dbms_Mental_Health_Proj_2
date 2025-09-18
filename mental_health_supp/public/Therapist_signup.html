@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapist Sign Up</title>
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            background-color: limegreen;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+
+        form{
+            width:800px;
+            height:500px;
+            background-color: cornflowerblue;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+        }
+
+        button{
+            width:200px;
+            height:100px;
+            background-color: aqua;
+            font-size:40px;
+            font-weight: bolder;
+            
+        }
+
+        button:hover{
+            background-color: skyblue;
+        }
+
+        p{
+            font-size: 40px;
+            font-weight: bolder;
+            margin-bottom: 10px;
+            background-color: cornsilk;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        input{
+            margin:20px 0;
+        }
+
+        label{
+            font-size: 30px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="form">
+        <p>Register Your Therapist Account</p>
+        <form action="http://localhost:3000/therapist_signup" method="POST">
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name">
+            <label for="mobile">Mobile:</label>
+            <input type="number" name="mobile" id="mobile">
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email">
+            <label for="qualification">Speciality:</label>
+            <input type="text" name="speciality" id="speciality">
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password">
+        <button type="submit">Sign Up</button>
+
+        </form>
+    </div>
+    
+    <script>
+        
+    </script>
+</body>
+</html>  

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deleted Appointments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        button {
+            background-color: crimson;
+            height: 80px;
+            width: 100px;
+            color: white;
+            font-weight: bolder;
+        }
+    </style>
+</head>
+<body>
+    <h2>Deleted Appointment List</h2>
+    <table id="appointmentsTable">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Appointment Id</th>
+                <th>Client Name</th>
+                <th>Therapist Name</th>
+                <th>Appointment Date</th>
+                <th>Status</th>
+                <th>Deleted At</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Deleted appointment data will be populated here -->
+        </tbody>
+    </table>
+    <button onclick="window.location.href='admin_page.html'">Back</button>
+
+    <script>
+        // Fetch the deleted appointments data when the page loads
+        fetch('/deletion-logs')
+            .then(response => response.json())
+            .then(data => {
+                const tableBody = document.querySelector('#appointmentsTable tbody');
+                
+                data.forEach(log => {
+                    // Convert the date strings to formatted date for display
+                    const deletedAt = new Date(log.deleted_at).toLocaleString();
+
+                    const row = `<tr>
+                        <td>${log.log_id}</td>
+                        <td>${log.appointment_id}</td>
+                        <td>${log.client_name}</td>
+                        <td>${log.therapist_name}</td>
+                        <td>${log.appointment_date}</td>
+                        <td>${log.status}</td>
+                        <td>${deletedAt}</td>
+                    </tr>`;
+
+                    tableBody.innerHTML += row;
+                });
+            })
+            .catch(error => console.error('Error fetching deleted appointments data:', error));
+    </script>
+</body>
+</html>

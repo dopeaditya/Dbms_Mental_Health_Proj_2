@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Page</title>
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: lawngreen;
+        }
+
+        .center{
+            width:800px;
+            height:650px;
+            background-color: lavender;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 30px;
+        }
+
+        button{
+            width:400px;
+            height:90px;
+            background-color: aquamarine;
+            margin:10px 0;
+            border-radius: 20px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logout{
+            background-color: brown;
+            color: aliceblue;
+        }
+
+        button:hover{
+            background-color: rgb(165, 162, 162);
+        }
+
+        p{
+            font-size:30px;
+            margin:10px 0;
+            font-weight: bolder;
+        }
+
+        h1{
+            margin: 5px 0 0 0;
+        }
+    </style>
+</head>
+<body>
+    <p>Client Dashboard</p>
+    <h1>Welcome there Client!!!!</h1>
+    <div class="center">
+        <button onclick="window.location.href='/clients_search_page.html'">Search</button>
+        <button onclick="window.location.href='/client_thpst.html'">Therapists</button>
+        <button onclick="window.location.href='client_apmnt.html'">Book Appointment</button>
+        <button onclick="window.location.href='clt_see_apt.html'">My Appointments</button>
+        <button onclick="window.location.href='client_feedback_page.html'">My Feedback</button>
+
+        
+        <button class="logout" id="logout" onclick="window.location.href='client_log_in.html'">Logout</button>
+
+    </div>
+
+    
+    
+    
+</body>
+</html>  

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapist Login</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: limegreen;
+            flex-direction: column;
+        }
+
+        .center{
+            width:600px;
+            height:650px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-color: aqua;
+            border-radius: 30px;
+        }
+
+        input{
+            margin:10px 0;
+        }
+
+        label{
+            font-size: 40px;
+        }
+
+        button{
+            width:200px;
+            height:50px;
+            background-color: blueviolet;
+            color:antiquewhite;
+            border-radius: 20px;
+            font-size:30px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        p{
+            font-size:35px;
+            font-weight: bolder;
+            margin:20px 0;
+        }
+
+        .bk{
+            background-color: crimson;
+            font-weight: bolder;
+        }
+
+        button:hover{
+            background-color: rgb(150, 234, 206);
+            color:black;
+        }
+
+        form{
+            display:flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <h1>Therapist Login</h1>
+    <div class="center">
+        <form action="http://localhost:3000/therapist_login" method="POST" id="loginForm">
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name">
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password">
+        <button type="submit">Login</button>
+        </form>
+        <p>OR</p>
+        <button id="signup" onclick="redirectToTherptSign()">SignUp</button>
+        <button class="bk" onclick="redirectToLogin()">Back</button>
+
+    </div>
+
+    <script>
+        function redirectToTherptSign(){
+            window.location.href="Therapist_signup.html";
+        }
+
+        function redirectToLogin(){
+            window.location.href="Loginpage.html";
+        }
+
+    
+        
+    document.querySelector('#loginForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const name = document.querySelector('#name').value.trim();
+        const password = document.querySelector('#password').value;
+
+        try {
+            const response = await fetch('/therapist_login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, password }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                // Store therapist name in sessionStorage
+                sessionStorage.setItem('therapistName', data.therapistName);
+
+                // Redirect to the therapist page after successful login
+                window.location.href = '/therapist_page.html';
+            } else {
+                // Handle errors (e.g., invalid credentials)
+                alert(data.message || 'An error occurred during login.');
+            }
+        } catch (error) {
+            console.error('Error during login:', error);
+            alert('Failed to login. Please try again.');
+        }
+    });
+
+
+
+    </script>
+    
+</body>
+</html>   

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users Data</title>
+    <style>
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        h1 { text-align: center; }
+
+        button{
+            background-color: crimson;
+            width:80px;
+            height:35px;
+            border-radius: 10px;
+            font-weight: bolder;
+        }
+    </style>
+</head>
+<body>
+    <h1>Users Data</h1>
+    <table id="usersTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+     <button onclick="window.location.href='admin_page.html'">Back</button>
+    <script>
+        // Fetch combined users data
+        fetch('/users-data')
+            .then(response => response.json())
+            .then(data => {
+                const tableBody = document.querySelector('#usersTable tbody');
+                data.forEach(user => {
+                    const row = `<tr>
+                        <td>${user.id}</td>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.mobile}</td>
+                        <td>${user.role}</td>
+                    </tr>`;
+                    tableBody.innerHTML += row;
+                });
+            })
+            .catch(error => console.error('Error fetching users data:', error));
+    </script>
+</body>
+</html>

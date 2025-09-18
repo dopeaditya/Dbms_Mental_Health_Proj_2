@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        .container {
+            width: 800px;
+            height:250px;
+            margin:auto;
+            margin-top:200px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        input, button {
+            display: block;
+            width: 100%;
+            margin-top:0;
+            margin-bottom: 15px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button{
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #back{
+            width:100px;
+            height:80px;
+            background-color: crimson;
+        }
+        #back:hover{
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Book Appointment</h2>
+        <form id="appointmentForm">
+            <input type="text" id="therapistName" placeholder="Enter Therapist Name" required />
+            <input type="date" id="appointmentDate" required />
+            <button type="submit">Book Appointment</button>
+        </form>
+    </div>
+       <button onclick="window.location.href='client_page.html'" id="back">Back</button>
+       <script>
+        document.getElementById('appointmentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+    
+            const therapistName = document.getElementById('therapistName').value.trim();
+            let appointmentDate = document.getElementById('appointmentDate').value;
+    
+            // Validate input fields
+            if (!therapistName || !appointmentDate) {
+                alert('Please fill in both the therapist name and appointment date.');
+                return;
+            }
+    
+            // Format the date properly
+            appointmentDate = moment(appointmentDate).format('YYYY-MM-DD');
+            console.log('Formatted Appointment Date:', appointmentDate);
+    
+            // Show a loading message
+            const loadingMessage = document.createElement('p');
+            loadingMessage.textContent = 'Booking appointment...';
+            document.body.appendChild(loadingMessage);
+    
+            try {
+                // Make a POST request to the server
+                const response = await fetch('/book-appointment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ therapistName, appointmentDate }),
+                });
+    
+                const result = await response.json();
+                loadingMessage.remove();
+    
+                if (response.ok) {
+                    alert(result.message);
+                    // Optionally redirect the user to another page
+                    window.location.href = '/client_page.html';
+                } else {
+                    alert(`Error: ${result.error}`);
+                }
+            } catch (error) {
+                loadingMessage.remove();
+                console.error('Error booking appointment:', error);
+                alert('Failed to book appointment. Please try again.');
+            }
+        });
+    
+        // Back button functionality
+        document.querySelector('button[onclick]').addEventListener('click', () => {
+            window.location.href = 'client_page.html';
+        });
+    </script>
+    
+    
+</body>
+</html>
